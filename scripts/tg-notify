@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# Look for .env file using TG_ENV_FILE variable, or alternatively at default path
+ENV_FILE="${TG_ENV_FILE:-$HOME/.config/tg-notify.env}"
+
+if [ -f "$ENV_FILE" ]; then
+  source "$ENV_FILE"
+else
+  echo "Error: config file not found at $ENV_FILE" >&2
+  exit 1
+fi
+
+
+if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+  echo "Error: BOT_TOKEN or CHAT_ID is not set in $ENV_FILE" >&2
+  exit 1
+fi
+
+
+if [ -n "$1" ]; then
+  MSG="$1"
+else
+  MSG=$(cat)
+fi
+
+
+[ -z "$MSG" ] && exit 0
+
+curl -s -X POST "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+  -d "chat_id=${CHAT_ID}" \
+  --data-urlencode "text=${MSG}" > /dev/null

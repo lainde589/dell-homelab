@@ -1,0 +1,22 @@
+# === User crontab (ariet) ===
+# m h  dom mon dow   command
+
+
+
+# Backup all server scripts and tg-notify to Syncthing CONFIGS daily at 3:55 AM
+55 3 * * * cp -u /home/ariet/scripts/* /home/ariet/.local/bin/tg-notify /home/ariet/archive/CONFIGS/SCRIPTS/ 2>/dev/null
+
+# Sync Spotify playlists daily at 4:00 AM
+0 4 * * * /home/ariet/scripts/sync_spotify.sh
+
+# Run Spotify sync 60 seconds after server reboot (uncomment if needed)
+# @reboot sleep 60 && /home/ariet/scripts/sync_spotify.sh
+
+# === Root crontab ===
+# m h  dom mon dow   command
+
+TG_ENV_FILE=/home/ariet/.config/tg-notify.env
+PATH=/home/ariet/.local/bin:/usr/local/sbin:/usr/local/bin:/sbin:/bin:/usr/sbin:/usr/bin
+
+# Check battery every 5 minutes and shutdown safely at 5%
+*/5 * * * * /home/ariet/scripts/check_battery.sh
