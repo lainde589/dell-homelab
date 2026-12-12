@@ -21,6 +21,7 @@ graph TD
     DELL -->|Reports & Alerts| TG
     DELL <-->|Syncthing P2P| LOQ
     DELL <-->|Syncthing P2P| S25
+    LOQ <-->|Syncthing P2P| S25
     LOQ -.->|SSH over ZeroTier| DELL
     S25 -.->|SSH over ZeroTier| DELL
 ```
