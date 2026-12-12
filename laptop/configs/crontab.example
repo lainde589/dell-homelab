@@ -1,0 +1,9 @@
+# m h  dom mon dow   command
+
+
+
+# Backup laptop configs and package lists to Syncthing CONFIGS daily at 6:00 PM
+0 18 * * * /home/ariet/.local/bin/auto_configs_backup.sh
+
+# Run config backup automatically on system startup
+@reboot /home/ariet/.local/bin/auto_configs_backup.sh

@@ -41,8 +41,10 @@ graph TD
 | `scripts/check_battery.sh` | Root `cron` | Monitors AC power status and battery level on the Dell server; sends Telegram alerts on power loss/restoration. |
 | `scripts/ssh_login_alert.sh` | PAM / SSH login | Instant Telegram alert with hostname, user, IP, MAC, and active session count on every SSH connection. |
 | `scripts/tg-notify` | Utility (`~/.local/bin`) | Lightweight wrapper for Telegram Bot API. Loads `BOT_TOKEN` and `CHAT_ID` from `~/.config/tg-notify.env`. |
+| `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
 
 ## Quick Setup
 1. Copy `configs/tg-notify.env.example` to `~/.config/tg-notify.env` and fill in your Telegram credentials.
 2. Place `scripts/tg-notify` into `~/.local/bin/` and make it executable (`chmod +x`).
+| `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
 3. Place the remaining `.sh` scripts into `~/scripts/` and configure `crontab` based on `configs/crontab.example`.
