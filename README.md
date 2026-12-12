@@ -48,3 +48,5 @@ graph TD
 2. Place `scripts/tg-notify` into `~/.local/bin/` and make it executable (`chmod +x`).
 | `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
 3. Place the remaining `.sh` scripts into `~/scripts/` and configure `crontab` based on `configs/crontab.example`.
+
+For full OS, ZeroTier, SSH, UFW setup instructions, see [docs/SETUP.md](docs/SETUP.md).
