@@ -42,11 +42,13 @@ graph TD
 | `scripts/ssh_login_alert.sh` | PAM / SSH login | Instant Telegram alert with hostname, user, IP, MAC, and active session count on every SSH connection. |
 | `scripts/tg-notify` | Utility (`~/.local/bin`) | Lightweight wrapper for Telegram Bot API. Loads `BOT_TOKEN` and `CHAT_ID` from `~/.config/tg-notify.env`. |
 | `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
+| `laptop/scripts/pdf` | On-demand CLI | Losslessly converts one or more images into a single PDF using `img2pdf`, suppressing invalid EXIF rotation warnings. |
 
 ## Quick Setup
 1. Copy `configs/tg-notify.env.example` to `~/.config/tg-notify.env` and fill in your Telegram credentials.
 2. Place `scripts/tg-notify` into `~/.local/bin/` and make it executable (`chmod +x`).
 | `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
+| `laptop/scripts/pdf` | On-demand CLI | Losslessly converts one or more images into a single PDF using `img2pdf`, suppressing invalid EXIF rotation warnings. |
 3. Place the remaining `.sh` scripts into `~/scripts/` and configure `crontab` based on `configs/crontab.example`.
 
 For full OS, ZeroTier, SSH, UFW setup instructions, see [docs/SETUP.md](docs/SETUP.md).

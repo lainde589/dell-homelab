@@ -1,0 +1,18 @@
+#!/bin/bash
+
+# Ensure at least one image path is provided
+if [ $# -eq 0 ]; then
+    echo "Usage: pdf <image1> [image2 ...]"
+    exit 1
+fi
+
+# Use the first image's filename as the output PDF name
+OUTPUT="${1%.*}.pdf"
+
+# Convert images to PDF while ignoring invalid EXIF rotation warnings
+if img2pdf "$@" --rotation=ifvalid -o "$OUTPUT" 2>/dev/null; then
+    echo "PDF saved: $OUTPUT"
+else
+    echo "Error: PDF conversion failed." >&2
+    exit 1
+fi
