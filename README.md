@@ -42,6 +42,8 @@ graph TD
 | `scripts/tg-notify` | Utility (`~/.local/bin`) | Lightweight wrapper for Telegram Bot API. Loads `BOT_TOKEN` and `CHAT_ID` from `~/.config/tg-notify.env`. |
 | `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
 | `laptop/scripts/pdf` | On-demand CLI | Losslessly converts one or more images into a single PDF using `img2pdf`, suppressing invalid EXIF rotation warnings. |
+| `server/scripts/sfx.sh` | `systemd` daemon & PAM | Plays `.ogg` sound cues via ALSA (`ogg123`) on boot/reboot, SSH login/logout, USB/AC plug events, battery thresholds, link drops, and Spotify sync completion. |
+| `server/scripts/install_sfx.sh` | One-time setup | Symlinks `sfx` to `/usr/local/bin/`, creates `systemd` units (`boot`, `shutdown`, `daemon`), and configures the PAM SSH hook. |
 
 ### Specs
 - **Model:** Dell Inspiron 15 3520 (repurposed mainboard in DIY acrylic frame)
