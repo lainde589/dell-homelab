@@ -124,3 +124,7 @@ if [ "$ERR_COUNT" -gt 0 ]; then
 ${ERRORS}"
   tg-notify "$MSG2"
 fi
+
+
+
+/usr/local/bin/sfx play sync-successful
