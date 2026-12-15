@@ -63,8 +63,8 @@ graph TD
 ## Hardware & Build
 
 <p align="center">
-  <img src="assets/frame-vertical.png" width="450">
-  <img src="assets/frame-top.png" width="450">
+  <img src="assets/frame-vertical.png" width="400">
+  <img src="assets/frame-top.png" width="400">
 </p>
 
 This used to be my daily Dell laptop until I spilled sweet tea on it a couple of times and some of the keys completely stopped working. Over the summer, while visiting family back home in Bishkek, I bought a new Lenovo laptop and was left figuring out what to do with the old one. Nobody really wants a laptop with dead keys (even with an external keyboard), and paying for a repair didn't make much sense.
