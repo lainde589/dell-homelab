@@ -61,17 +61,17 @@ graph TD
 ## Hardware & Build
 
 <p align="center">
-  <img src="assets/frame-vertical.jpg" width="450">
-  <img src="assets/frame-top.jpg" width="450">
+  <img src="assets/frame-vertical.png" width="450">
+  <img src="assets/frame-top.png" width="450">
 </p>
+
+</details>
 
 This used to be my daily Dell laptop until I spilled sweet tea on it a couple of times and some of the keys completely stopped working. Over the summer, while visiting family back home in Bishkek, I bought a new Lenovo laptop and was left figuring out what to do with the old one. Nobody really wants a laptop with dead keys (even with an external keyboard), and paying for a repair didn't make much sense.
 
 I opened it up to see what I could do with the parts. First, I detached the display panel and ordered a controller board from AliExpress to turn it into a standalone external monitor. I actually had to order it twice because the first one was 30-pin instead of 40-pin. It worked fine for a couple of weeks until the controller board died, so I just set the screen aside in a corner.
 
 For the rest of the laptop, I went to a hardware store, picked up some U-channel profiles and clear acrylic sheets, and put this custom open-view frame together. It originally ran Zorin OS, then I wiped it and switched to headless Ubuntu Server. The speakers also came off early on due to weak factory soldering, so I recently ordered a smart soldering iron, soldered them back on, and wrote a small sound daemon (`sfx.sh`) for basic audio feedback (boot, SSH logins, USB/power events, etc.).
-
-</details>
 
 ## Quick Setup
 1. Copy `configs/tg-notify.env.example` to `~/.config/tg-notify.env` and fill in your Telegram credentials.
