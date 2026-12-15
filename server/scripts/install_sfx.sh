@@ -18,7 +18,7 @@ Wants=sound.target
 [Service]
 Type=oneshot
 ExecStartPre=/bin/sleep 2
-ExecStart=/usr/local/bin/sfx play startup --force
+ExecStart=/usr/local/bin/sfx play startup
 
 [Install]
 WantedBy=multi-user.target
@@ -32,7 +32,7 @@ Before=poweroff.target halt.target reboot.target
 
 [Service]
 Type=oneshot
-ExecStart=/usr/local/bin/sfx play reboot --force
+ExecStart=/usr/local/bin/sfx play reboot
 
 [Install]
 WantedBy=poweroff.target halt.target reboot.target
@@ -40,7 +40,7 @@ UNIT
 
 sudo tee /etc/systemd/system/sfx-daemon.service > /dev/null << 'UNIT'
 [Unit]
-Description=SFX Ethernet Link Monitor Daemon
+Description=SFX Hardware & Network Event Daemon
 After=network.target sound.target
 
 [Service]
@@ -52,11 +52,9 @@ Restart=always
 WantedBy=multi-user.target
 UNIT
 
-echo "[*] Creating udev rules for USB..."
-sudo tee /etc/udev/rules.d/99-sfx-usb.rules > /dev/null << 'UDEV'
-ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", RUN+="/usr/local/bin/sfx play connected"
-ACTION=="remove", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", RUN+="/usr/local/bin/sfx play disconnected"
-UDEV
+echo "[*] Removing legacy USB udev rule if present..."
+sudo rm -f /etc/udev/rules.d/99-sfx-usb.rules
+sudo udevadm control --reload-rules
 
 echo "[*] Configuring PAM hook for SSH login/logout..."
 PAM_LINE="session optional pam_exec.so /usr/local/bin/sfx ssh"
@@ -68,6 +66,5 @@ echo "[*] Reloading daemons and enabling services..."
 sudo systemctl daemon-reload
 sudo systemctl enable sfx-boot.service sfx-shutdown.service
 sudo systemctl enable --now sfx-daemon.service
-sudo udevadm control --reload-rules
 
 echo "[+] Done! Audio telemetry installed."
