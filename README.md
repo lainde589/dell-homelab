@@ -46,7 +46,7 @@ graph TD
 | `server/scripts/install_sfx.sh` | One-time setup | Symlinks `sfx` to `/usr/local/bin/`, creates `systemd` units (`boot`, `shutdown`, `daemon`), and configures the PAM SSH hook. |
 
 ### Specs
-- **Model:** Dell Inspiron 15 3520 (repurposed mainboard in DIY acrylic frame)
+- **Model:** Dell Vostro 3520 (repurposed mainboard in DIY acrylic frame)
 - **CPU:** Intel Core i3-1215U (12th Gen, 6 cores / 8 threads, up to 4.40 GHz)
 - **RAM:** 16 GB DDR4 (14.81 GiB usable)
 - **Storage:** 512 GB Solidigm P41 Plus NVMe SSD
@@ -78,8 +78,6 @@ For the rest of the laptop, I went to a hardware store, picked up some U-channel
 ## Quick Setup
 1. Copy `configs/tg-notify.env.example` to `~/.config/tg-notify.env` and fill in your Telegram credentials.
 2. Place `scripts/tg-notify` into `~/.local/bin/` and make it executable (`chmod +x`).
-| `laptop/scripts/auto_configs_backup.sh` | Daily at `18:00` & `@reboot` | Backs up Lenovo LOQ (Zorin Linux) OS configs, customizations, installed package lists to Syncthing `CONFIGS`. |
-| `laptop/scripts/pdf` | On-demand CLI | Losslessly converts one or more images into a single PDF using `img2pdf`, suppressing invalid EXIF rotation warnings. |
 3. Place the remaining `.sh` scripts into `~/scripts/` and configure `crontab` based on `configs/crontab.example`.
 
 For full OS, ZeroTier, SSH, UFW setup instructions, see [docs/SETUP.md](docs/SETUP.md).
