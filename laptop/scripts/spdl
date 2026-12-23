@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Default paths (can be overridden via environment variables or CLI flags)
+COOKIES="${SPDL_COOKIES:-$HOME/.config/yt-dlp/sharepoint_cookies.txt}"
+OUT_DIR="${SPDL_OUT:-$HOME/Videos/SharePoint}"
+DOWNLOADS_COOKIES="$HOME/Downloads/cookies.txt"
+
+usage() {
+  cat <<EOF
+Usage: $(basename "$0") [OPTIONS] <URL | urls_file.txt>
+
+Download restricted video streams from SharePoint / Microsoft Stream using yt-dlp.
+
+Options:
+  -o, --output DIR     Output directory for downloaded videos (default: $OUT_DIR)
+  -c, --cookies FILE   Path to Netscape-format cookies file (default: $COOKIES)
+  -h, --help           Show this help message and exit
+
+Environment Variables:
+  SPDL_OUT             Override default output directory
+  SPDL_COOKIES         Override default cookies file path
+EOF
+}
+
+# Check required dependencies
+for cmd in yt-dlp ffmpeg; do
+  if ! command -v "$cmd" &>/dev/null; then
+    echo "Error: required dependency '$cmd' is not installed." >&2
+    exit 1
+  fi
+done
+
+# Parse CLI arguments
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -o|--output)
+      OUT_DIR="$2"
+      shift 2
+      ;;
+    -c|--cookies)
+      COOKIES="$2"
+      shift 2
+      ;;
+    -h|--help)
+      usage
+      exit 0
+      ;;
+    -*)
+      echo "Error: unknown option '$1'" >&2
+      usage
+      exit 1
+      ;;
+    *)
+      TARGET="$1"
+      shift
+      ;;
+  esac
+done
+
+if [[ -z "${TARGET:-}" ]]; then
+  usage
+  exit 1
+fi
+
+mkdir -p "$OUT_DIR" "$(dirname "$COOKIES")"
+
+# Automatically move fresh cookies exported to ~/Downloads into secure storage
+if [[ -f "$DOWNLOADS_COOKIES" ]]; then
+  mv "$DOWNLOADS_COOKIES" "$COOKIES"
+  chmod 600 "$COOKIES"
+  echo "[+] Updated cookies: $DOWNLOADS_COOKIES -> $COOKIES"
+fi
+
+if [[ ! -f "$COOKIES" ]]; then
+  echo "Error: cookies file not found at '$COOKIES'." >&2
+  echo "Export your SharePoint session cookies to ~/Downloads/cookies.txt and try again." >&2
+  exit 1
+fi
+
+# Exclude direct HTTPS links (often blocked by SharePoint) and force DASH/HLS streams
+OPTS=(
+  --cookies "$COOKIES"
+  -f "bv*[protocol!=https]+ba[protocol!=https]/b[protocol!=https]"
+  --download-archive "$OUT_DIR/downloaded.txt"
+  -o "$OUT_DIR/%(title)s.%(ext)s"
+)
+
+if [[ -f "$TARGET" ]]; then
+  yt-dlp "${OPTS[@]}" -a "$TARGET"
+else
+  yt-dlp "${OPTS[@]}" "$TARGET"
+fi
