@@ -1,18 +1,95 @@
 #!/bin/bash
+set -u
 
-# Ensure at least one image path is provided
 if [ $# -eq 0 ]; then
-    echo "Usage: pdf <image1> [image2 ...]"
+    echo "Usage: pdf <file1> [file2 ...]"
+    echo "Images are merged into one PDF; office docs are converted individually."
     exit 1
 fi
 
-# Use the first image's filename as the output PDF name
-OUTPUT="${1%.*}.pdf"
+IMAGES=()
+DOCS=()
+STATUS=0
 
-# Convert images to PDF while ignoring invalid EXIF rotation warnings
-if img2pdf "$@" --rotation=ifvalid -o "$OUTPUT" 2>/dev/null; then
-    echo "PDF saved: $OUTPUT"
-else
-    echo "Error: PDF conversion failed." >&2
-    exit 1
+for f in "$@"; do
+    if [ ! -f "$f" ]; then
+        echo "Warning: file not found, skipping: $f" >&2
+        STATUS=1
+        continue
+    fi
+
+    ext="${f##*.}"
+    case "${ext,,}" in
+        jpg|jpeg|png|webp|bmp|tif|tiff)
+            IMAGES+=("$f")
+            ;;
+        doc|docx|ppt|pptx|xls|xlsx|odt|odp|ods|rtf)
+            DOCS+=("$f")
+            ;;
+        *)
+            echo "Warning: unsupported format, skipping: $f" >&2
+            STATUS=1
+            ;;
+    esac
+done
+
+# 1. Images -> single merged PDF (named after the first image)
+if [ ${#IMAGES[@]} -gt 0 ]; then
+    if ! command -v img2pdf >/dev/null 2>&1; then
+        echo "Error: img2pdf is not installed." >&2
+        STATUS=1
+    else
+        OUTPUT="${IMAGES[0]%.*}.pdf"
+        if img2pdf "${IMAGES[@]}" --rotation=ifvalid -o "$OUTPUT" 2>/dev/null; then
+            echo "PDF saved: $OUTPUT"
+        else
+            echo "Error: image PDF conversion failed." >&2
+            STATUS=1
+        fi
+    fi
 fi
+
+# 2. Office docs -> individual PDFs next to each source file
+if [ ${#DOCS[@]} -gt 0 ]; then
+    if ! command -v libreoffice >/dev/null 2>&1; then
+        echo "Error: libreoffice is not installed." >&2
+        STATUS=1
+    else
+        LO_PROFILE="/tmp/lo_pdf_$$"
+        trap 'rm -rf "$LO_PROFILE"' EXIT
+
+        # Batch in a single LibreOffice call if all docs share one directory
+        SAME_DIR=1
+        FIRST_DIR="$(dirname "${DOCS[0]}")"
+        for d in "${DOCS[@]}"; do
+            if [ "$(dirname "$d")" != "$FIRST_DIR" ]; then
+                SAME_DIR=0
+                break
+            fi
+        done
+
+        if [ "$SAME_DIR" -eq 1 ]; then
+            if libreoffice -env:UserInstallation="file://$LO_PROFILE" \
+                --headless --convert-to pdf --outdir "$FIRST_DIR" "${DOCS[@]}" >/dev/null 2>&1; then
+                for d in "${DOCS[@]}"; do
+                    echo "PDF saved: ${d%.*}.pdf"
+                done
+            else
+                echo "Error: document PDF conversion failed." >&2
+                STATUS=1
+            fi
+        else
+            for d in "${DOCS[@]}"; do
+                if libreoffice -env:UserInstallation="file://$LO_PROFILE" \
+                    --headless --convert-to pdf --outdir "$(dirname "$d")" "$d" >/dev/null 2>&1; then
+                    echo "PDF saved: ${d%.*}.pdf"
+                else
+                    echo "Error: failed to convert: $d" >&2
+                    STATUS=1
+                fi
+            done
+        fi
+    fi
+fi
+
+exit $STATUS
